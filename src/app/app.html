@@ -1,0 +1,58 @@
+<h1>{{ title }}</h1>
+
+<div class="container row">
+  <div class="grid-container column">
+    <div class="grid">
+      @for (row of sudokuGrid?.sudokuCells; let y = $index; track row) {
+        <div class="grid-row">
+          @for (cell of row; let x = $index; track cell) {
+            <div class="grid-cell" [id]="y + '-' + x" [class]="getClasses(y, x)" (click)="setCursor(y, x)">
+              <ng-container *ngTemplateOutlet="getTemplate(cell); context: { $implicit: cell }"></ng-container>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+  <div class="controls-container column">
+    <div class="grid">
+      <span style="cursor: not-allowed">Undo</span>
+      <span (click)="inputNumber(0)">Erase</span>
+      <span [style.background-color]="noteMode ? 'blue' : 'white'" (click)="noteMode = !noteMode">Notes</span>
+      <span (click)="inputNumber(1)">1</span>
+      <span (click)="inputNumber(2)">2</span>
+      <span (click)="inputNumber(3)">3</span>
+      <span (click)="inputNumber(4)">4</span>
+      <span (click)="inputNumber(5)">5</span>
+      <span (click)="inputNumber(6)">6</span>
+      <span (click)="inputNumber(7)">7</span>
+      <span (click)="inputNumber(8)">8</span>
+      <span (click)="inputNumber(9)">9</span>
+    </div>
+  </div>
+</div>
+
+<ng-template #readonlyCell let-cell>
+  {{ cell.value }}
+</ng-template>
+
+<ng-template #inputCell let-cell>
+  <span [class]="{'input-color': cell.value === cell.correctValue, 'error-color': cell.value !== cell.correctValue }">
+    {{ cell.value > 0 ? cell.value : '' }}
+  </span>
+</ng-template>
+
+<ng-template #noteCell let-cell>
+  <div class="note-grid">
+    <div class="1" [class]="{show: cell.notes.includes(1), highlight: sudokuGrid.sudokuCells[y][x].value === 1}">1</div>
+    <div class="2" [class]="{show: cell.notes.includes(2), highlight: sudokuGrid.sudokuCells[y][x].value === 2}">2</div>
+    <div class="3" [class]="{show: cell.notes.includes(3), highlight: sudokuGrid.sudokuCells[y][x].value === 3}">3</div>
+    <div class="4" [class]="{show: cell.notes.includes(4), highlight: sudokuGrid.sudokuCells[y][x].value === 4}">4</div>
+    <div class="5" [class]="{show: cell.notes.includes(5), highlight: sudokuGrid.sudokuCells[y][x].value === 5}">5</div>
+    <div class="6" [class]="{show: cell.notes.includes(6), highlight: sudokuGrid.sudokuCells[y][x].value === 6}">6</div>
+    <div class="7" [class]="{show: cell.notes.includes(7), highlight: sudokuGrid.sudokuCells[y][x].value === 7}">7</div>
+    <div class="8" [class]="{show: cell.notes.includes(8), highlight: sudokuGrid.sudokuCells[y][x].value === 8}">8</div>
+    <div class="9" [class]="{show: cell.notes.includes(9), highlight: sudokuGrid.sudokuCells[y][x].value === 9}">9</div>
+  </div>
+</ng-template>
+

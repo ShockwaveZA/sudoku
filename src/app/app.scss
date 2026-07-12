@@ -1,0 +1,115 @@
+
+$input-color: #2e4175;
+$error-color: #e61616;
+$primary-hover-color: rgba(65, 157, 255, 0.73);
+$secondary-hover-color: rgba(0, 147, 255, 0.15);
+$value-hover-color: rgba(39, 68, 87, 0.5);
+
+.container {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
+
+.grid-container {
+  margin: 2rem;
+
+  .grid {
+    display: flex;
+    flex-direction: column;
+    border: 0.185rem solid black;
+
+    .grid-row {
+      display: flex;
+      flex-direction: row;
+
+      .grid-cell {
+        display: flex;
+        height: 2rem;
+        width: 2rem;
+        font-size: 1.7rem;
+        align-items: center;
+        justify-content: center;
+        border: 0.0625rem solid gray;
+
+        &.solid-right {
+          border-right: 0.185rem solid black;
+        }
+
+        &.solid-bottom {
+          border-bottom: 0.185rem solid black;
+        }
+
+        &.primary-hover {
+          background-color: $primary-hover-color;
+        }
+
+        &.secondary-hover {
+          background-color: $secondary-hover-color;
+        }
+
+        &.value-hover {
+          background-color: $value-hover-color;
+        }
+      }
+    }
+  }
+}
+
+.controls-container {
+  display: flex;
+  align-content: center;
+  margin: 2rem;
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+
+    & > * {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      margin: 0.25rem;
+      font-size: 1.25rem;
+      color: $input-color;
+      border: 1px solid gray;
+      border-radius: 0.5rem;
+      cursor: pointer;
+    }
+  }
+}
+
+.input-color {
+  color: $input-color;
+}
+
+.error-color {
+  color: $error-color;
+}
+
+.note-grid {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+
+  & > div {
+    flex: 0 0 33.33%;
+    height: 0.6rem;
+    width: 0.6rem;
+    opacity: 0;
+    color: $input-color;
+    font-size: 0.6rem;
+
+    &.show {
+      opacity: 1;
+    }
+
+    &.hover {
+      background-color: $input-color;
+      color: white;
+    }
+  }
+}
+
+
